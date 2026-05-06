@@ -2355,7 +2355,7 @@ Minecraft.Windows.exe+117D8B: 90                    - nop
         </CheatEntry>
         <CheatEntry>
           <ID>1708</ID>
-          <Description>"World"</Description>
+          <Description>"Render"</Description>
           <Options moHideChildren="1"/>
           <Color>008080</Color>
           <VariableType>Auto Assembler Script</VariableType>
@@ -2373,6 +2373,237 @@ end
 [DISABLE]
 </AssemblerScript>
           <CheatEntries>
+            <CheatEntry>
+              <ID>1990</ID>
+              <Description>"Name Tag"</Description>
+              <Options moHideChildren="1"/>
+              <Color>FFFFFF</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+{$lua}
+if syntaxcheck then return end
+if getCEVersion() &lt; 7.4 then
+showMessage('Cheat Engine 7.4+ Required')
+error('Cheat Engine 7.4+ needed')
+end
+{$asm}
+
+[DISABLE]
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1989</ID>
+                  <Description>"Height"</Description>
+                  <Options moHideChildren="1"/>
+                  <Color>FFFFFF</Color>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>[ENABLE]
+
+{$lua}
+if syntaxcheck then return end
+if getCEVersion() &lt; 7.4 then
+showMessage('Cheat Engine 7.4+ Required')
+error('Cheat Engine 7.4+ needed')
+end
+{$asm}
+
+aobscanmodule(INJECT, Minecraft.Windows.exe, F3 0F 10 35 BF C7 C2 00)
+alloc(newmem, $1000, INJECT)
+alloc(factor, 4)
+label(return)
+
+factor:
+  dd 0x40000000
+
+newmem:
+  movss xmm6, [Minecraft.Windows.exe+11F57CC]
+  mulss xmm6, [factor]
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT factor)
+
+[DISABLE]
+INJECT:
+  db F3 0F 10 35 BF C7 C2 00
+dealloc(newmem)
+dealloc(factor)
+unregistersymbol(INJECT factor)
+</AssemblerScript>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>1992</ID>
+                      <Description>"No description"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>factor</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1995</ID>
+                  <Description>"Background Blue Color"</Description>
+                  <Options moHideChildren="1"/>
+                  <Color>FFFFFF</Color>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>[ENABLE]
+
+{$lua}
+if syntaxcheck then return end
+if getCEVersion() &lt; 7.4 then
+showMessage('Cheat Engine 7.4+ Required')
+error('Cheat Engine 7.4+ needed')
+end
+{$asm}
+
+aobscanmodule(INJECT, Minecraft.Windows.exe, 0F 11 05 59 1E 36 01)
+alloc(newmem, $1000, INJECT)
+alloc(tact, 16)
+label(return)
+
+tact:
+  dd 0x3F800000
+  dd 0x3F800000
+  dd 0x3F800000
+  dd 0x3F800000
+
+newmem:
+  movaps xmm0, [tact]
+  movups [Minecraft.Windows.exe+192AE08], xmm0
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 2
+return:
+registersymbol(INJECT tact)
+
+[DISABLE]
+INJECT:
+  db 0F 11 05 59 1E 36 01
+dealloc(newmem)
+dealloc(tact)
+unregistersymbol(INJECT tact)
+</AssemblerScript>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>1994</ID>
+                      <Description>"No description"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>tact</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1988</ID>
+                  <Description>"Box"</Description>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>[ENABLE]
+
+aobscanmodule(INJECT,Minecraft.Windows.exe,B2 01 48 8D 0D 8B C5 35 01) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov dl,05
+  lea rcx,[Minecraft.Windows.exe+1925550]
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 4
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db B2 01 48 8D 0D 8B C5 35 01
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+</AssemblerScript>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1996</ID>
+                  <Description>"Static"</Description>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>{ Game   : Minecraft.Windows.exe
+  Version: 
+  Date   : 2026-05-06
+  Author : gogsw
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscanmodule(INJECT,Minecraft.Windows.exe,F3 0F 59 35 74 C9 C2 00) // should be unique
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  //mulss xmm6,[Minecraft.Windows.exe+11F58C0]
+  jmp return
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db F3 0F 59 35 74 C9 C2 00
+
+unregistersymbol(INJECT)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: Minecraft.Windows.exe+5C8F44
+
+Minecraft.Windows.exe+5C8F11: C6 46 18 01                 - mov byte ptr [rsi+18],01
+Minecraft.Windows.exe+5C8F15: F3 0F 59 0D EF CE C2 00     - mulss xmm1,[Minecraft.Windows.exe+11F5E0C]
+Minecraft.Windows.exe+5C8F1D: 45 0F 57 DB                 - xorps xmm11,xmm11
+Minecraft.Windows.exe+5C8F21: F3 44 0F 11 5C 24 20        - movss [rsp+20],xmm11
+Minecraft.Windows.exe+5C8F28: F3 44 0F 10 15 FB C4 C2 00  - movss xmm10,[Minecraft.Windows.exe+11F542C]
+Minecraft.Windows.exe+5C8F31: 41 0F 28 DA                 - movaps xmm3,xmm10
+Minecraft.Windows.exe+5C8F35: 0F 57 D2                    - xorps xmm2,xmm2
+Minecraft.Windows.exe+5C8F38: 48 8B CF                    - mov rcx,rdi
+Minecraft.Windows.exe+5C8F3B: E8 D0 70 BB FF              - call Minecraft.Windows.exe+180010
+Minecraft.Windows.exe+5C8F40: C6 46 18 01                 - mov byte ptr [rsi+18],01
+// ---------- INJECTING HERE ----------
+Minecraft.Windows.exe+5C8F44: F3 0F 59 35 74 C9 C2 00     - mulss xmm6,[Minecraft.Windows.exe+11F58C0]
+// ---------- DONE INJECTING  ----------
+Minecraft.Windows.exe+5C8F4C: F3 44 0F 11 5C 24 20        - movss [rsp+20],xmm11
+Minecraft.Windows.exe+5C8F53: 0F 57 DB                    - xorps xmm3,xmm3
+Minecraft.Windows.exe+5C8F56: 41 0F 28 D2                 - movaps xmm2,xmm10
+Minecraft.Windows.exe+5C8F5A: 0F 28 CE                    - movaps xmm1,xmm6
+Minecraft.Windows.exe+5C8F5D: 48 8B CF                    - mov rcx,rdi
+Minecraft.Windows.exe+5C8F60: E8 AB 70 BB FF              - call Minecraft.Windows.exe+180010
+Minecraft.Windows.exe+5C8F65: C6 46 18 01                 - mov byte ptr [rsi+18],01
+Minecraft.Windows.exe+5C8F69: F3 0F 10 1D 47 C0 C2 00     - movss xmm3,[Minecraft.Windows.exe+11F4FB8]
+Minecraft.Windows.exe+5C8F71: F3 0F 10 15 63 CC C2 00     - movss xmm2,[Minecraft.Windows.exe+11F5BDC]
+Minecraft.Windows.exe+5C8F79: 0F 28 CA                    - movaps xmm1,xmm2
+}
+</AssemblerScript>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
             <CheatEntry>
               <ID>114</ID>
               <Description>"Update Chunks"</Description>
@@ -2881,74 +3112,6 @@ dealloc(newmem)
 </AssemblerScript>
             </CheatEntry>
             <CheatEntry>
-              <ID>118</ID>
-              <Description>"Random Item"</Description>
-              <VariableType>Auto Assembler Script</VariableType>
-              <AssemblerScript>{ Game   : Minecraft.Windows.exe
-  Version: 
-  Date   : 2022-10-30
-  Author : gogsw
-
-  This script does blah blah blah
-}
-
-[ENABLE]
-
-aobscanmodule(INJECT,Minecraft.Windows.exe,43 0F B6 04 08 80) // should be unique
-alloc(newmem,$1000,INJECT)
-
-label(code)
-label(return)
-
-newmem:
-
-code:
-  movzx eax,byte ptr [r8+r9]
-  jmp return
-
-INJECT:
-  db 90 90 90 90 90
-return:
-registersymbol(INJECT)
-
-[DISABLE]
-
-INJECT:
-  db 43 0F B6 04 08
-
-unregistersymbol(INJECT)
-dealloc(newmem)
-
-{
-// ORIGINAL CODE - INJECTION POINT: Minecraft.Windows.exe+B2C2FE
-
-Minecraft.Windows.exe+B2C2DB: 48 D1 E8                    - shr rax,1
-Minecraft.Windows.exe+B2C2DE: 42 0F B6 8C 08 00 10 00 00  - movzx ecx,byte ptr [rax+r9+00001000]
-Minecraft.Windows.exe+B2C2E7: 41 F6 C0 01                 - test r8l,01
-Minecraft.Windows.exe+B2C2EB: 74 11                       - je Minecraft.Windows.exe+B2C2FE
-Minecraft.Windows.exe+B2C2ED: 43 0F B6 04 08              - movzx eax,byte ptr [r8+r9]
-Minecraft.Windows.exe+B2C2F2: 88 02                       - mov [rdx],al
-Minecraft.Windows.exe+B2C2F4: 48 8B C2                    - mov rax,rdx
-Minecraft.Windows.exe+B2C2F7: C0 E9 04                    - shr cl,04
-Minecraft.Windows.exe+B2C2FA: 88 4A 01                    - mov [rdx+01],cl
-Minecraft.Windows.exe+B2C2FD: C3                          - ret 
-// ---------- INJECTING HERE ----------
-Minecraft.Windows.exe+B2C2FE: 43 0F B6 04 08              - movzx eax,byte ptr [r8+r9]
-// ---------- DONE INJECTING  ----------
-Minecraft.Windows.exe+B2C303: 80 E1 0F                    - and cl,0F
-Minecraft.Windows.exe+B2C306: 88 02                       - mov [rdx],al
-Minecraft.Windows.exe+B2C308: 48 8B C2                    - mov rax,rdx
-Minecraft.Windows.exe+B2C30B: 88 4A 01                    - mov [rdx+01],cl
-Minecraft.Windows.exe+B2C30E: C3                          - ret 
-Minecraft.Windows.exe+B2C30F: CC                          - int 3 
-Minecraft.Windows.exe+B2C310: 48 89 5C 24 08              - mov [rsp+08],rbx
-Minecraft.Windows.exe+B2C315: 57                          - push rdi
-Minecraft.Windows.exe+B2C316: 48 83 EC 40                 - sub rsp,40
-Minecraft.Windows.exe+B2C31A: 48 8B DA                    - mov rbx,rdx
-}
-</AssemblerScript>
-            </CheatEntry>
-            <CheatEntry>
               <ID>11</ID>
               <Description>"No Redness and Movements During Damage"</Description>
               <VariableType>Auto Assembler Script</VariableType>
@@ -3020,236 +3183,6 @@ INJECT:
 unregistersymbol(INJECT)
 dealloc(newmem)
 
-</AssemblerScript>
-            </CheatEntry>
-            <CheatEntry>
-              <ID>1855</ID>
-              <Description>"Shadow"</Description>
-              <Options moHideChildren="1"/>
-              <VariableType>Auto Assembler Script</VariableType>
-              <AssemblerScript>[ENABLE]
-
-{$lua}
-if syntaxcheck then return end
-if getCEVersion() &lt; 7.4 then
-showMessage('Cheat Engine 7.4+ Required')
-error('Cheat Engine 7.4+ needed')
-end
-{$asm}
-
-
-
-[DISABLE]
-</AssemblerScript>
-              <CheatEntries>
-                <CheatEntry>
-                  <ID>1785</ID>
-                  <Description>"Shadow"</Description>
-                  <VariableType>Auto Assembler Script</VariableType>
-                  <AssemblerScript>{
-  Author : Winsent
-}
-
-[ENABLE]
-
-aobscanmodule(INJECT,Minecraft.Windows.exe,0F B6 81 90 00 00 00 48 8B 4B 30 88 83 AB) // should be unique
-alloc(newmem,$1000,INJECT)
-
-label(return)
-
-newmem:
-
-code:
-
-INJECT:
-  db 90 90 90 90 90 90 90
-return:
-registersymbol(INJECT)
-
-[DISABLE]
-
-INJECT:
-  db 0F B6 81 90 00 00 00
-
-unregistersymbol(INJECT)
-dealloc(newmem)
-
-</AssemblerScript>
-                </CheatEntry>
-                <CheatEntry>
-                  <ID>1854</ID>
-                  <Description>"Dark Black Shadow"</Description>
-                  <VariableType>Auto Assembler Script</VariableType>
-                  <AssemblerScript>[ENABLE]
-
-aobscanmodule(INJECT,Minecraft.Windows.exe,F3 0F 10 05 85 71 C4 00) // should be unique
-
-INJECT:
-  db 90 90 90 90 90 90 90 90
-
-
-[DISABLE]
-
-INJECT:
-  db F3 0F 10 05 85 71 C4 00
-
-
-
-
-</AssemblerScript>
-                </CheatEntry>
-              </CheatEntries>
-            </CheatEntry>
-            <CheatEntry>
-              <ID>1867</ID>
-              <Description>"Spec World"</Description>
-              <Options moHideChildren="1"/>
-              <VariableType>Auto Assembler Script</VariableType>
-              <AssemblerScript>[ENABLE]
-
-{$lua}
-if syntaxcheck then return end
-if getCEVersion() &lt; 7.4 then
-showMessage('Cheat Engine 7.4+ Required')
-error('Cheat Engine 7.4+ needed')
-end
-{$asm}
-
-
-
-[DISABLE]
-</AssemblerScript>
-              <CheatEntries>
-                <CheatEntry>
-                  <ID>1865</ID>
-                  <Description>"Abservation for Above"</Description>
-                  <VariableType>Auto Assembler Script</VariableType>
-                  <AssemblerScript>[ENABLE]
-
-alloc(spec,5)
-registersymbol(spec)
-
-spec:
-dd (float)64
-
-aobscanmodule(INJECT,Minecraft.Windows.exe,F3 44 0F 10 86 8C 00 00 00) // should be unique
-alloc(newmem,$1000,INJECT)
-
-label(code)
-label(return)
-
-newmem:
-
-code:
-  push eax
-  mov eax,[spec]
-  mov [rsi+0000008C],eax
-  pop eax
-  jmp return
-
-INJECT:
-  jmp newmem
-  nop 4
-return:
-registersymbol(INJECT)
-
-{$lua}
-if syntaxcheck then return end
-if getCEVersion() &lt; 7.4 then
-showMessage('Cheat Engine 7.4+ Required')
-error('Cheat Engine 7.4+ needed')
-end
-{$asm}
-
-[DISABLE]
-
-INJECT:
-  db F3 44 0F 10 86 8C 00 00 00
-
-unregistersymbol(spec)
-dealloc(spec)
-
-unregistersymbol(INJECT)
-dealloc(newmem)
-
-</AssemblerScript>
-                </CheatEntry>
-                <CheatEntry>
-                  <ID>1866</ID>
-                  <Description>"Spec"</Description>
-                  <ShowAsSigned>0</ShowAsSigned>
-                  <VariableType>Float</VariableType>
-                  <Address>spec</Address>
-                </CheatEntry>
-              </CheatEntries>
-            </CheatEntry>
-            <CheatEntry>
-              <ID>1879</ID>
-              <Description>"Light Entity"</Description>
-              <VariableType>Auto Assembler Script</VariableType>
-              <AssemblerScript>{ Game   : Minecraft.Windows.exe
-  Version: 
-  Date   : 2022-12-11
-  Author : gogsw
-
-  This script does blah blah blah
-}
-
-[ENABLE]
-
-aobscanmodule(INJECT,Minecraft.Windows.exe,80 BE 38 01 00 00 00 F3) // should be unique
-alloc(newmem,$1000,INJECT)
-
-label(code)
-label(return)
-
-newmem:
-
-code:
-  cmp byte ptr [rsi+00000138],55
-  jmp return
-
-INJECT:
-  jmp newmem
-  nop 2
-return:
-registersymbol(INJECT)
-
-[DISABLE]
-
-INJECT:
-  db 80 BE 38 01 00 00 00
-
-unregistersymbol(INJECT)
-dealloc(newmem)
-
-{
-// ORIGINAL CODE - INJECTION POINT: Minecraft.Windows.exe+5C98EA
-
-Minecraft.Windows.exe+5C98BF: 44 8B C2                       - mov r8d,edx
-Minecraft.Windows.exe+5C98C2: 0F 1F 40 00                    - nop dword ptr [rax+00]
-Minecraft.Windows.exe+5C98C6: 66 66 0F 1F 84 00 00 00 00 00  - nop word ptr [rax+rax+00000000]
-Minecraft.Windows.exe+5C98D0: 43 8B 04 82                    - mov eax,[r10+r8*4]
-Minecraft.Windows.exe+5C98D4: 49 8B 49 40                    - mov rcx,[r9+40]
-Minecraft.Windows.exe+5C98D8: 42 89 04 81                    - mov [rcx+r8*4],eax
-Minecraft.Windows.exe+5C98DC: 49 FF C0                       - inc r8
-Minecraft.Windows.exe+5C98DF: 49 83 F8 04                    - cmp r8,04
-Minecraft.Windows.exe+5C98E3: 75 EB                          - jne Minecraft.Windows.exe+5C98D0
-Minecraft.Windows.exe+5C98E5: E9 1C 05 00 00                 - jmp Minecraft.Windows.exe+5C9E06
-// ---------- INJECTING HERE ----------
-Minecraft.Windows.exe+5C98EA: 80 BE 38 01 00 00 00           - cmp byte ptr [rsi+00000138],00
-// ---------- DONE INJECTING  ----------
-Minecraft.Windows.exe+5C98F1: F3 0F 10 05 BB 65 12 01        - movss xmm0,[Minecraft.Windows.exe+16EFEB4]
-Minecraft.Windows.exe+5C98F9: F3 0F 10 0D A7 65 12 01        - movss xmm1,[Minecraft.Windows.exe+16EFEA8]
-Minecraft.Windows.exe+5C9901: F3 0F 10 15 A3 65 12 01        - movss xmm2,[Minecraft.Windows.exe+16EFEAC]
-Minecraft.Windows.exe+5C9909: F3 0F 10 1D 9F 65 12 01        - movss xmm3,[Minecraft.Windows.exe+16EFEB0]
-Minecraft.Windows.exe+5C9911: F3 0F 11 45 E3                 - movss [rbp-1D],xmm0
-Minecraft.Windows.exe+5C9916: 0F 85 A6 04 00 00              - jne Minecraft.Windows.exe+5C9DC2
-Minecraft.Windows.exe+5C991C: F3 0F 10 55 97                 - movss xmm2,[rbp-69]
-Minecraft.Windows.exe+5C9921: F3 0F 10 8E 70 01 00 00        - movss xmm1,[rsi+00000170]
-Minecraft.Windows.exe+5C9929: F3 0F 10 25 1B B6 C2 00        - movss xmm4,[Minecraft.Windows.exe+11F4F4C]
-Minecraft.Windows.exe+5C9931: 48 89 BC 24 C8 00 00 00        - mov [rsp+000000C8],rdi
-}
 </AssemblerScript>
             </CheatEntry>
           </CheatEntries>
@@ -4603,7 +4536,410 @@ end
         </CheatEntry>
       </CheatEntries>
     </CheatEntry>
+    <CheatEntry>
+      <ID>1985</ID>
+      <Description>"Все так же ваш еблан: Winsent "</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+local response = messageDialog("Ты долбаеб?", mtConfirmation, mbYes)
+{$asm}
+
+[DISABLE]
+
+</AssemblerScript>
+    </CheatEntry>
   </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>Change of movss xmm1,[Minecraft.Windows.exe+11F5820]</Description>
+      <AddressString>Minecraft.Windows.exe+5ACB2D</AddressString>
+      <Before>
+        <Byte>8C</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+        <Byte>EB</Byte>
+        <Byte>08</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>0D</Byte>
+        <Byte>EB</Byte>
+        <Byte>8C</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>2F</Byte>
+        <Byte>E1</Byte>
+        <Byte>0F</Byte>
+        <Byte>86</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm2,[Minecraft.Windows.exe+11F5820]</Description>
+      <AddressString>Minecraft.Windows.exe+5B04DA</AddressString>
+      <Before>
+        <Byte>52</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+        <Byte>EB</Byte>
+        <Byte>08</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>15</Byte>
+        <Byte>3E</Byte>
+        <Byte>53</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>80</Byte>
+        <Byte>B9</Byte>
+        <Byte>71</Byte>
+        <Byte>06</Byte>
+        <Byte>00</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm2,[Minecraft.Windows.exe+11F57CC]</Description>
+      <AddressString>Minecraft.Windows.exe+5B04D0</AddressString>
+      <Before>
+        <Byte>54</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+        <Byte>77</Byte>
+        <Byte>0A</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>15</Byte>
+        <Byte>F4</Byte>
+        <Byte>52</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>EB</Byte>
+        <Byte>08</Byte>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm11,[Minecraft.Windows.exe+11F57CC]</Description>
+      <AddressString>Minecraft.Windows.exe+5A5799</AddressString>
+      <Before>
+        <Byte>84</Byte>
+        <Byte>C1</Byte>
+        <Byte>08</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>44</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>1D</Byte>
+        <Byte>2A</Byte>
+        <Byte>00</Byte>
+        <Byte>C5</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>F3</Byte>
+        <Byte>44</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>0D</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm6,[Minecraft.Windows.exe+11F57CC]</Description>
+      <AddressString>Minecraft.Windows.exe+5C9005</AddressString>
+      <Before>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>0F</Byte>
+        <Byte>57</Byte>
+        <Byte>DB</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>35</Byte>
+        <Byte>BF</Byte>
+        <Byte>C7</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>28</Byte>
+        <Byte>D6</Byte>
+        <Byte>0F</Byte>
+        <Byte>28</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of call Minecraft.Windows.exe+5D0A90</Description>
+      <AddressString>Minecraft.Windows.exe+5C901A</AddressString>
+      <Before>
+        <Byte>0D</Byte>
+        <Byte>36</Byte>
+        <Byte>C5</Byte>
+        <Byte>35</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>E8</Byte>
+        <Byte>71</Byte>
+        <Byte>7A</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>F3</Byte>
+        <Byte>45</Byte>
+        <Byte>0F</Byte>
+        <Byte>58</Byte>
+        <Byte>CA</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of mov byte ptr [Minecraft.Windows.exe+192AE18],01</Description>
+      <AddressString>Minecraft.Windows.exe+5C8FAF</AddressString>
+      <Before>
+        <Byte>05</Byte>
+        <Byte>59</Byte>
+        <Byte>1E</Byte>
+        <Byte>36</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>C6</Byte>
+        <Byte>05</Byte>
+        <Byte>62</Byte>
+        <Byte>1E</Byte>
+        <Byte>36</Byte>
+        <Byte>01</Byte>
+        <Byte>01</Byte>
+      </Actual>
+      <After>
+        <Byte>41</Byte>
+        <Byte>B8</Byte>
+        <Byte>04</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movups [Minecraft.Windows.exe+192AE08],xmm0</Description>
+      <AddressString>Minecraft.Windows.exe+5C8FA8</AddressString>
+      <Before>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>05</Byte>
+        <Byte>59</Byte>
+        <Byte>1E</Byte>
+        <Byte>36</Byte>
+        <Byte>01</Byte>
+      </Actual>
+      <After>
+        <Byte>C6</Byte>
+        <Byte>05</Byte>
+        <Byte>62</Byte>
+        <Byte>1E</Byte>
+        <Byte>36</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of mov r8d,00000004</Description>
+      <AddressString>Minecraft.Windows.exe+5C8FB6</AddressString>
+      <Before>
+        <Byte>90</Byte>
+        <Byte>90</Byte>
+        <Byte>90</Byte>
+        <Byte>90</Byte>
+        <Byte>90</Byte>
+      </Before>
+      <Actual>
+        <Byte>41</Byte>
+        <Byte>B8</Byte>
+        <Byte>04</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>B2</Byte>
+        <Byte>01</Byte>
+        <Byte>48</Byte>
+        <Byte>8D</Byte>
+        <Byte>0D</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of mulss xmm6,[Minecraft.Windows.exe+11F58C0]</Description>
+      <AddressString>Minecraft.Windows.exe+5C8F44</AddressString>
+      <Before>
+        <Byte>FF</Byte>
+        <Byte>C6</Byte>
+        <Byte>46</Byte>
+        <Byte>18</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>59</Byte>
+        <Byte>35</Byte>
+        <Byte>74</Byte>
+        <Byte>C9</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>F3</Byte>
+        <Byte>44</Byte>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>5C</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of mulss xmm1,[Minecraft.Windows.exe+11F5E0C]</Description>
+      <AddressString>Minecraft.Windows.exe+5C8F15</AddressString>
+      <Before>
+        <Byte>30</Byte>
+        <Byte>C6</Byte>
+        <Byte>46</Byte>
+        <Byte>18</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>59</Byte>
+        <Byte>0D</Byte>
+        <Byte>EF</Byte>
+        <Byte>CE</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>45</Byte>
+        <Byte>0F</Byte>
+        <Byte>57</Byte>
+        <Byte>DB</Byte>
+        <Byte>F3</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm10,[Minecraft.Windows.exe+11F542C]</Description>
+      <AddressString>Minecraft.Windows.exe+5C8F28</AddressString>
+      <Before>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>5C</Byte>
+        <Byte>24</Byte>
+        <Byte>20</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>44</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>15</Byte>
+        <Byte>FB</Byte>
+        <Byte>C4</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>41</Byte>
+        <Byte>0F</Byte>
+        <Byte>28</Byte>
+        <Byte>DA</Byte>
+        <Byte>0F</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm3,[Minecraft.Windows.exe+11F4FB8]</Description>
+      <AddressString>Minecraft.Windows.exe+5C8F69</AddressString>
+      <Before>
+        <Byte>FF</Byte>
+        <Byte>C6</Byte>
+        <Byte>46</Byte>
+        <Byte>18</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>1D</Byte>
+        <Byte>47</Byte>
+        <Byte>C0</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>15</Byte>
+        <Byte>63</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of movss xmm2,[Minecraft.Windows.exe+11F5BDC]</Description>
+      <AddressString>Minecraft.Windows.exe+5C8F71</AddressString>
+      <Before>
+        <Byte>1D</Byte>
+        <Byte>47</Byte>
+        <Byte>C0</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>15</Byte>
+        <Byte>63</Byte>
+        <Byte>CC</Byte>
+        <Byte>C2</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>28</Byte>
+        <Byte>CA</Byte>
+        <Byte>48</Byte>
+        <Byte>8B</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
   <UserdefinedSymbols/>
   <Structures StructVersion="2">
     <Structure Name="LocalPlayer" AutoFill="0" AutoCreate="1" DefaultHex="0" AutoDestroy="0" DoNotSaveLocal="0" RLECompression="1" AutoCreateStructsize="4096">
